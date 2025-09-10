@@ -1,0 +1,21 @@
+.color-indicator {
+  display: inline-block;
+  width: 24px;
+  height: 40px;
+  flex: 0 0 auto;
+  border-radius: 4px;
+
+  &__color{
+    &_success {
+      background-color: var(--color-game-green);
+    }
+
+    &_missposition {
+      background-color: var(--color-primary-ligh);
+    }
+
+    &_error {
+      background-color: var(--color-game-gray);
+    }
+  }
+}
