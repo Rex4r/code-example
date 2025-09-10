@@ -1,0 +1,92 @@
+.blog-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+
+  @supports(height: 100dvh) {
+    min-height: 100dvh;
+  }
+
+  &__header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    width: 100%;
+  }
+
+  &__sidebar {
+    position: fixed;
+    top: 34px;
+    left: 0;
+    z-index: 2;
+    height: calc(100% - 34px);
+
+    @media screen and (width >= 480px) {
+      top: 38px;
+      height: calc(100% - 38px);
+    }
+
+    @media screen and (width >= 640px) {
+      top: 56px;
+      height: calc(100% - 56px);
+    }
+
+    @media screen and (width >= 960px) {
+      top: 58px;
+      height: calc(100% - 58px);
+    }
+
+    @media screen and (width >= 1920px) {
+      top: 60px;
+      height: calc(100% - 60px);
+    }
+  }
+
+  &__content {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: flex-end;
+    width: 100%;
+    padding: 34px 10px calc(var(--fs-h1-xxs) + 10px * 2);
+
+    @media screen and (width >= 480px) {
+      padding-top: 38px;
+      padding-bottom: calc(var(--fs-h1-xs) + 10px * 2);
+    }
+
+    @media screen and (width >= 640px) {
+      padding: 56px 20px calc(var(--fs-h1-sm) + 20px * 2);
+    }
+
+    @media screen and (width >= 960px) {
+      padding-top: 58px;
+      padding-bottom: calc(var(--fs-h1-md) + 20px * 2);
+    }
+
+    @media screen and (width >= 1280px) {
+      padding-bottom: calc(var(--fs-h1-lg) + 20px * 2);
+    }
+
+    @media screen and (width >= 1440px) {
+      padding-bottom: calc(var(--fs-h1-xl) + 20px * 2);
+    }
+    @media screen and (width >= 1920px) {
+      padding-top: 60px;
+      padding-bottom: calc(var(--fs-h1-xxl) + 20px * 2);
+    }
+  }
+
+  &__title {
+    position: fixed;
+    bottom: 10px;
+    left: 10px;
+    z-index: 1;
+    overflow: hidden;
+
+    @media screen and (width >= 640px) {
+      bottom: 20px;
+      left: 20px;
+    }
+  }
+}

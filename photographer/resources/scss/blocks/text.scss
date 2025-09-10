@@ -1,0 +1,39 @@
+$text-sizes: (
+  480px: var(--fs-text-xs),
+  640px: var(--fs-text-sm),
+  960px: var(--fs-text-md),
+  1280px: var(--fs-text-lg),
+  1440px: var(--fs-text-xl),
+  1920px: var(--fs-text-xxl)
+);
+
+$text-colors: (
+  "black": var(--black),
+  "white": var(--white),
+  "gray": var(--grey)
+);
+
+.text {
+  font-size: var(--fs-text-xxs);
+  font-weight: 400;
+  line-height: 120%;
+  letter-spacing: 0.3px;
+
+  @each $breakpoint, $size in $text-sizes {
+    @media screen and (min-width: #{$breakpoint}) {
+      font-size: $size;
+    }
+  }
+
+  @media screen and (min-width: 640px) {
+    letter-spacing: 0.5px;
+  }
+
+  &_color {
+    @each $name, $value in $text-colors {
+      &_#{$name} {
+        color: $value;
+      }
+    }
+  }
+}

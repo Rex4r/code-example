@@ -1,0 +1,88 @@
+.fancybox__dialog {
+  [data-fancybox-close],
+  [data-carousel-go-next],
+  [data-carousel-go-prev] {
+    font-size: var(--fs-link-xxs);
+    font-family: "Big Shoulders", sans-serif;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--grey);
+    transition: all 0.2s ease-in;
+
+    svg {
+      display: none;
+    }
+
+    &:hover {
+      color: var(--black) !important;
+      cursor: pointer;
+    }
+
+    @media screen and (width >= 480px) {
+      font-size: var(--fs-link-xs);
+    }
+    @media screen and (width >= 640px) {
+      font-size: var(--fs-link-sm);
+    }
+    @media screen and (width >= 960px) {
+      font-size: var(--fs-link-md);
+    }
+    @media screen and (width >= 1280px) {
+      font-size: var(--fs-link-lg);
+    }
+    @media screen and (width >= 1440px) {
+      font-size: var(--fs-link-xl);
+    }
+    @media screen and (width >= 1920px) {
+      font-size: var(--fs-link-xxl);
+    }
+  }
+
+  [data-fancybox-close] {
+    position: relative;
+    width: 40px;
+    height: 20px;
+    background: var(--white) !important;
+
+    &:after {
+      content: 'close';
+    }
+
+    &:before {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      z-index: 2;
+      display: block;
+      width: 200%;
+      height: 200%;
+      transform: translate(-50%, -50%);
+      content: '';
+    }
+  }
+
+  [data-carousel-go-next],
+  [data-carousel-go-prev] {
+    background: transparent !important;
+
+    &:hover {
+      color: var(--black) !important;
+    }
+  }
+
+  [data-carousel-go-next] {
+    right: 0 !important;
+
+    &:after {
+      content: 'next';
+    }
+  }
+
+  [data-carousel-go-prev] {
+    left: 0 !important;
+
+    &:after {
+      content: 'prev';
+    }
+  }
+}

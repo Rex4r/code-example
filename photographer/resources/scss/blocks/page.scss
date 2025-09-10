@@ -1,0 +1,182 @@
+.page {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  min-height: 100%;
+
+  &__current {
+    position: relative;
+  }
+
+  &__leaving {
+    .page__hide-during-animation {
+      display: none;
+    }
+
+    .page__animation {
+      &[data-leaving*='full'] {
+        &[data-leaving*='slide-to-page-top'] {
+          animation: slideToPageTop 1.2s cubic-bezier(0.5, 0.01, 0.02, 0.99) forwards;
+          animation-play-state: running;
+        }
+
+        &[data-leaving*='slide-to-page-top-2'] {
+          animation: slideToPageTop2 1.2s cubic-bezier(0.5, 0.01, 0.02, 0.99) forwards;
+          animation-play-state: running;
+        }
+
+        &[data-leaving*='slide-to-element-top'] {
+          animation: slideToElementTop 1.2s cubic-bezier(0.5, 0.01, 0.02, 0.99) forwards;
+          animation-play-state: running;
+        }
+      }
+
+      &[data-leaving*='half'] {
+        &[data-leaving*='slide-to-element-top'] {
+          animation: slideToElementTop .6s cubic-bezier(0.5, 0.01, 0.02, 0.99) forwards;
+          animation-play-state: running;
+        }
+
+        &[data-leaving*='slide-to-element-bottom'] {
+          animation: slideToElementBottom .6s cubic-bezier(0.5, 0.01, 0.02, 0.99) forwards;
+          animation-play-state: running;
+        }
+
+        &[data-leaving*='fade-out'] {
+          animation: fadeOut .6s cubic-bezier(0.5, 0.01, 0.02, 0.99) forwards;
+          animation-play-state: running;
+        }
+      }
+    }
+  }
+
+  &__entering {
+    .page__hide-during-animation {
+      display: none;
+    }
+
+    .page__animation {
+      &[data-entering*='full'] {
+        &[data-entering*='slide-from-page-bottom'] {
+          animation: slideFromPageBottom 1.2s cubic-bezier(0.5, 0.01, 0.02, 0.99) forwards;
+          animation-play-state: running;
+        }
+      }
+
+      &[data-entering*='half'] {
+        &[data-entering*='slide-from-element-top'] {
+          transform: translateY(-100vh);
+        }
+
+        &[data-entering*='slide-from-element-bottom'] {
+          transform: translateY(100vh);
+        }
+
+        &[data-entering*='fade-in'] {
+          opacity: 0;
+        }
+      }
+    }
+  }
+
+  &__entering_2 {
+    .page__animation {
+      &[data-entering*='half'] {
+        &[data-entering*='slide-from-element-top'],
+        &[data-entering*='slide-from-element-bottom'] {
+          transition: transform .6s cubic-bezier(0.5, 0.01, 0.02, 0.99);
+          transform: translateY(0);
+        }
+
+        &[data-entering*='fade-in'] {
+          transition: opacity .6s cubic-bezier(0.5, 0.01, 0.02, 0.99);
+          opacity: 1;
+        }
+      }
+    }
+  }
+}
+
+@keyframes slideFromPageBottom {
+  from {
+    transform: translateY(100vh);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideToPageTop {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-100vh);
+  }
+}
+
+@keyframes slideToPageTop2 {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-150vh);
+  }
+}
+
+@keyframes slideFromElementTop {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideFromElementBottom {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideToElementTop {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-100%);
+  }
+}
+
+@keyframes slideToElementBottom {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+

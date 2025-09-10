@@ -1,0 +1,29 @@
+.main-sidebar {
+  position: relative;
+  height: 136px;
+  padding: 10px;
+
+  @media screen and (width >= 480px) {
+    height: 156px;
+  }
+
+  @media screen and (width >= 960px) {
+    height: 172px;
+  }
+
+  @media screen and (width >= 1280px) {
+    height: 100%;
+    padding: 20px;
+  }
+
+  &__title {
+    .h2 {
+      display: block;
+      overflow: hidden;
+    }
+
+    span {
+      display: inline-block;
+    }
+  }
+}

@@ -1,0 +1,45 @@
+.raw-html {
+  h2 {
+    margin: 20px 0 25px;
+    color: var(--grey);
+  }
+
+  p {
+    margin-bottom: 10px;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+
+    @media screen and (width >= 1280px) {
+      max-width: 615px;
+    }
+
+    @media screen and (width >= 1440px) {
+      max-width: 515px;
+    }
+
+    @media screen and (width >= 1920px) {
+      max-width: 800px;
+    }
+  }
+
+  &__image {
+    display: flex;
+    gap: 10px;
+
+    &_multiple {
+      img {
+        width: calc(50% - 5px);
+      }
+
+      @media screen and (width >= 480px) {
+        margin-left: calc(-100%);
+      }
+
+      @media screen and (width >= 1280px) {
+        margin-left: 0;
+      }
+    }
+  }
+}

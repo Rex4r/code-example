@@ -1,0 +1,55 @@
+.link {
+  font-size: var(--fs-link-xxs);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--grey);
+  transition: all .2s ease-in;
+
+  &_no-hover {
+    pointer-events: none;
+  }
+
+  &:hover,
+  &_active {
+    color: var(--black);
+    cursor: pointer;
+
+    path {
+      fill: var(--black);
+      stroke: var(--white);
+    }
+
+    rect {
+      fill: var(--white);
+    }
+  }
+
+  &_with-icon {
+    display: flex;
+    align-items: center;
+  }
+
+  @media screen and (width >= 480px) {
+    font-size: var(--fs-link-xs);
+  }
+
+  @media screen and (width >= 640px) {
+    font-size: var(--fs-link-sm);
+  }
+
+  @media screen and (width >= 960px) {
+    font-size: var(--fs-link-md);
+  }
+
+  @media screen and (width >= 1280px) {
+    font-size: var(--fs-link-lg);
+  }
+
+  @media screen and (width >= 1440px) {
+    font-size: var(--fs-link-xl);
+  }
+
+  @media screen and (width >= 1920px) {
+    font-size: var(--fs-link-xxl);
+  }
+}

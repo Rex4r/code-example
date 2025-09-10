@@ -1,0 +1,113 @@
+.bio-grid {
+  display: grid;
+  grid-template-rows: max-content 1fr max-content max-content max-content;
+  grid-gap: 0;
+  width: 100%;
+  min-height: 100vh;
+  grid-template-areas:
+    "header"
+    "content"
+    "photo"
+    "sidebar";
+
+  @supports(height: 100dvh) {
+    min-height: 100dvh;
+  }
+
+  &__header {
+    grid-area: header;
+  }
+
+  &__sidebar {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    padding: 0 0 10px 10px;
+    overflow: hidden;
+    grid-area: sidebar;
+
+    @media screen and (width >= 640px) {
+      padding: 0 0 20px 20px;
+    }
+  }
+
+  &__content {
+    min-height: 0;
+    padding: 34px 10px 0;
+    grid-area: content;
+    transition: opacity 800ms cubic-bezier(0.46, 0, 0.14, 1.01);
+
+    &_hidden {
+      opacity: 0;
+    }
+
+    @media screen and (width >= 480px) {
+      padding: 38px 10px 10px 0;
+    }
+
+    @media screen and (width >= 640px) {
+      padding: 56px 20px 20px 0;
+    }
+
+    @media screen and (width >= 960px) {
+      padding-top: 58px;
+    }
+
+    @media screen and (width >= 1280px) {
+      padding: 20px 10px 0 0;
+    }
+  }
+
+  &__map {
+    position: relative;
+    z-index: 4;
+    display: none;
+    padding-bottom: 10px;
+    grid-area: map;
+
+    @media screen and (width >= 1280px) {
+      display: block;
+      padding-bottom: 20px;
+    }
+  }
+
+  &__photo {
+    padding: 10px;
+    grid-area: photo;
+
+    @media screen and (width >= 640px) {
+      padding: 20px 20px 20px 0;
+    }
+
+    @media screen and (width >= 960px) {
+      padding: 20px 20px 14px 0;
+    }
+  }
+
+
+  @media screen and (width >= 480px) {
+    grid-template-rows: max-content 1fr max-content max-content;
+    grid-template-columns: 50% 50%;
+    grid-template-areas:
+      "header header"
+      ". content"
+      "sidebar photo";
+  }
+
+  @media screen and (width >= 1280px) {
+    grid-template-rows: max-content 1fr max-content;
+    grid-template-columns: 333px auto 615px;
+    grid-template-areas:
+      "header content photo"
+      "sidebar content photo"
+      "sidebar map photo";
+  }
+
+  @media screen and (width >= 1440px) {
+    grid-template-columns: 373px auto 695px;
+  }
+
+  @media screen and (width >= 1920px) {
+    grid-template-columns: 483px auto 935px;
+  }
+}

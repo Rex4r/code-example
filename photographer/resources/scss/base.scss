@@ -1,0 +1,101 @@
+h1, .h1 {
+  min-height: calc(0.85 * var(--fs-h1-xxs));
+  font-size: var(--fs-h1-xxs);
+  font-weight: 400;
+  line-height: 0.85;
+  text-transform: uppercase;
+  letter-spacing: -1px;
+
+  @media screen and (width >= 480px) {
+    min-height: calc(0.85 * var(--fs-h1-xs));
+    font-size: var(--fs-h1-xs);
+  }
+
+  @media screen and (width >= 640px) {
+    min-height: calc(0.85 * var(--fs-h1-sm));
+    font-size: var(--fs-h1-sm);
+  }
+
+  @media screen and (width >= 960px) {
+    min-height: calc(0.85 * var(--fs-h1-md));
+    font-size: var(--fs-h1-md);
+    letter-spacing: -2px;
+  }
+
+  @media screen and (width >= 1280px) {
+    min-height: calc(0.85 * var(--fs-h1-lg));
+    font-size: var(--fs-h1-lg);
+  }
+
+  @media screen and (width >= 1440px) {
+    min-height: calc(0.85 * var(--fs-h1-xl));
+    font-size: var(--fs-h1-xl);
+  }
+
+  @media screen and (width >= 1920px) {
+    min-height: calc(0.9 * var(--fs-h1-xxl));
+    font-size: var(--fs-h1-xxl);
+    line-height: 0.9;
+    letter-spacing: -3px;
+  }
+}
+
+h2, .h2 {
+  min-height: var(--fs-h2-xxs);
+  font-size: var(--fs-h2-xxs);
+  font-weight: 600;
+  line-height: 1;
+  text-transform: uppercase;
+
+  @media screen and (width >= 480px) {
+    min-height: var(--fs-h2-xs);
+    font-size: var(--fs-h2-xs);
+  }
+
+  @media screen and (width >= 640px) {
+    min-height: var(--fs-h2-sm);
+    font-size: var(--fs-h2-sm);
+  }
+
+  @media screen and (width >= 960px) {
+    min-height: var(--fs-h2-md);
+    font-size: var(--fs-h2-md);
+  }
+
+  @media screen and (width >= 1280px) {
+    min-height: var(--fs-h2-lg);
+    font-size: var(--fs-h2-lg);
+  }
+
+  @media screen and (width >= 1440px) {
+    min-height: var(--fs-h2-xl);
+    font-size: var(--fs-h2-xl);
+  }
+
+  @media screen and (width >= 1920px) {
+    min-height: var(--fs-h2-xxl);
+    font-size: var(--fs-h2-xxl);
+  }
+}
+
+img {
+  max-height: 100%;
+}
+
+.d-inline-block {
+  display: inline-block;
+}
+
+.overflow-hidden {
+  overflow: hidden;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--grey) transparent;
+
+  scrollbar-width: 20px;
+  scrollbar-track-color: transparent;
+  scrollbar-thumb-width: 5px;
+  scrollbar-thumb-margin: 15px;
+}
